@@ -4,6 +4,9 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 require("dotenv").config();
 const studentRoutes = require("./routes/studentRoutes");
+const courseRoutes = require("./routes/courseRoutes");
+const attendanceRoutes = require("./routes/attendanceRoutes");
+const performanceRoutes = require("./routes/performanceRoutes");
 
 const app = express();
 
@@ -11,6 +14,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/students", studentRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/attendance", attendanceRoutes);
+app.use("/api/performance", performanceRoutes);
 
 // MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
